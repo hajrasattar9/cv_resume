@@ -1,0 +1,106 @@
+/* Shared base styles for all resume templates.
+   Each template adds its own scoped overrides via a body class. */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #f4f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 11pt;
+  color: #1f2937;
+  line-height: 1.45;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  padding: 18mm 16mm;
+}
+
+h1, h2, h3, h4 { margin: 0 0 6px 0; font-weight: 600; }
+h1 { font-size: 22pt; }
+h2 { font-size: 13pt; text-transform: uppercase; letter-spacing: 0.08em; }
+h3 { font-size: 12pt; }
+p, ul, li { margin: 0; padding: 0; }
+ul { list-style: disc; padding-left: 18px; }
+
+.contact { color: #555; font-size: 10pt; }
+.section { margin-top: 14px; }
+.section-title { color: #2563eb; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; margin-bottom: 8px; }
+.entry { margin-bottom: 10px; }
+.entry-header { display: flex; justify-content: space-between; align-items: baseline; }
+.entry-title { font-weight: 600; }
+.entry-meta { color: #6b7280; font-size: 10pt; }
+.muted { color: #6b7280; }
+.skill-row { display: flex; justify-content: space-between; align-items: center; padding: 2px 0; }
+.skill-bar { display: inline-block; width: 80px; height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+.skill-bar > span { display: block; height: 100%; background: #2563eb; }
+
+/* Two-column layouts (used by sidebar templates) */
+.two-col { display: flex; gap: 0; min-height: calc(297mm - 0px); }
+.two-col .page { padding: 0; box-shadow: none; }
+.sidebar { width: 35%; padding: 18mm 12mm; color: #fff; }
+.main-col { width: 65%; padding: 18mm 14mm; }
+.sidebar h2 { color: #fff; border-bottom-color: rgba(255,255,255,0.25); }
+.sidebar .section-title { color: #fff; border-bottom-color: rgba(255,255,255,0.25); }
+.sidebar .muted, .sidebar .entry-meta, .sidebar .contact { color: rgba(255,255,255,0.78); }
+.sidebar .skill-bar { background: rgba(255,255,255,0.2); }
+.sidebar .skill-bar > span { background: #fff; }
+
+/* ===== Per-template overrides ===== */
+
+/* student_fresh — clean single column, blue accent */
+.tpl-student-fresh .section-title { color: #1d4ed8; }
+.tpl-student-fresh h1 { color: #1e3a8a; }
+
+/* student_academic — serif, sections-with-divider */
+.tpl-student-academic { font-family: Georgia, "Times New Roman", serif; }
+.tpl-student-academic h1 { font-family: Georgia, serif; letter-spacing: 0.02em; }
+.tpl-student-academic .section-title { color: #111; border-bottom: 2px solid #111; text-transform: uppercase; }
+
+/* early_modern — sidebar with skills (uses .two-col) */
+.tpl-early-modern .sidebar { background: #0f766e; }
+.tpl-early-modern .section-title { color: #0f766e; }
+
+/* early_clean — minimal, plenty of whitespace */
+.tpl-early-clean .page { padding: 24mm 22mm; }
+.tpl-early-clean .section-title { color: #111; border-bottom: 1px solid #ddd; text-transform: none; letter-spacing: 0; font-weight: 500; }
+.tpl-early-clean h1 { font-weight: 300; letter-spacing: 0.03em; }
+
+/* established_professional — two-column traditional */
+.tpl-established-professional .sidebar { background: #1e3a8a; }
+.tpl-established-professional .section-title { color: #1e3a8a; }
+
+/* established_elegant — serif, refined */
+.tpl-established-elegant { font-family: "Times New Roman", Georgia, serif; }
+.tpl-established-elegant h1 { font-family: "Times New Roman", serif; font-style: italic; color: #2b2b2b; }
+.tpl-established-elegant .section-title { color: #2b2b2b; border-bottom: 1px solid #c0a36e; letter-spacing: 0.12em; }
+
+/* manager_executive — bold name header */
+.tpl-manager-executive h1 { background: #111; color: #fff; padding: 12px 16px; margin: -18mm -16mm 16px -16mm; font-weight: 700; letter-spacing: 0.04em; }
+.tpl-manager-executive .section-title { color: #b45309; }
+
+/* manager_bold — dark sidebar */
+.tpl-manager-bold .sidebar { background: #111827; }
+.tpl-manager-bold .section-title { color: #111827; }
+
+/* exec_premium — gold accents */
+.tpl-exec-premium h1 { color: #7c4a03; letter-spacing: 0.03em; }
+.tpl-exec-premium .section-title { color: #7c4a03; border-bottom: 2px solid #c79a3a; }
+.tpl-exec-premium .summary-block { background: #faf3e3; border-left: 4px solid #c79a3a; padding: 10px 14px; margin-bottom: 14px; }
+
+/* exec_sophisticated — centered name, monochrome */
+.tpl-exec-sophisticated .page { text-align: left; }
+.tpl-exec-sophisticated .name-block { text-align: center; border-bottom: 1px solid #111; padding-bottom: 12px; margin-bottom: 12px; }
+.tpl-exec-sophisticated h1 { font-weight: 300; letter-spacing: 0.15em; text-transform: uppercase; }
+.tpl-exec-sophisticated .section-title { color: #111; text-transform: uppercase; letter-spacing: 0.18em; border-bottom: none; font-size: 11pt; }

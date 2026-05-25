@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ css_url }}" />
+</head>
+<body class="tpl-manager-bold">
+  <div class="page" style="padding: 0;">
+    {% set p = data.personal or {} %}
+    <div class="two-col">
+      <aside class="sidebar">
+        <h1 style="color: #fff;">{{ p.full_name or 'Your Name' }}</h1>
+        <div class="contact">
+          {% if p.email %}<div>{{ p.email }}</div>{% endif %}
+          {% if p.phone %}<div>{{ p.phone }}</div>{% endif %}
+          {% if p.city or p.country %}<div>{{ p.city }}{% if p.city and p.country %}, {% endif %}{{ p.country }}</div>{% endif %}
+        </div>
+
+        {% if data.skills %}
+        <div class="section">
+          <h2 class="section-title">Core Competencies</h2>
+          {% for s in data.skills %}
+          <div class="skill-row">
+            <span>{{ s.name }}</span>
+            <span class="skill-bar"><span style="width: {{ (s.level or 0) * 20 }}%;"></span></span>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if data.education %}
+        <div class="section">
+          <h2 class="section-title">Education</h2>
+          {% for e in data.education %}
+          <div class="entry">
+            <div class="entry-title" style="color:#fff;">{{ e.school }}</div>
+            <div class="entry-meta">{{ e.degree }}</div>
+            <div class="entry-meta">{{ e.start }} — {{ e.end }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </aside>
+
+      <section class="main-col">
+        {% if data.summary %}
+        <div class="section" style="margin-top:0;">
+          <h2 class="section-title">Profile</h2>
+          <p>{{ data.summary }}</p>
+        </div>
+        {% endif %}
+
+        {% if data.work_experience %}
+        <div class="section">
+          <h2 class="section-title">Leadership Experience</h2>
+          {% for w in data.work_experience %}
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">{{ w.title }}</span>
+              <span class="entry-meta">{{ w.start }} — {{ w.end }}</span>
+            </div>
+            <div class="muted">{{ w.company }}</div>
+            {% if w.bullets %}
+            <ul>{% for b in w.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</body>
+</html>

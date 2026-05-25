@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ css_url }}" />
+</head>
+<body class="tpl-early-clean">
+  <div class="page">
+    {% set p = data.personal or {} %}
+    <h1>{{ p.full_name or 'Your Name' }}</h1>
+    <div class="contact">
+      {% if p.email %}{{ p.email }}{% endif %}
+      {% if p.phone %} · {{ p.phone }}{% endif %}
+      {% if p.city or p.country %} · {{ p.city }}{% if p.city and p.country %}, {% endif %}{{ p.country }}{% endif %}
+    </div>
+
+    {% if data.summary %}
+    <div class="section">
+      <h2 class="section-title">Summary</h2>
+      <p>{{ data.summary }}</p>
+    </div>
+    {% endif %}
+
+    {% if data.work_experience %}
+    <div class="section">
+      <h2 class="section-title">Experience</h2>
+      {% for w in data.work_experience %}
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">{{ w.title }}</span>
+          <span class="entry-meta">{{ w.start }} — {{ w.end }}</span>
+        </div>
+        <div class="muted">{{ w.company }}</div>
+        {% if w.bullets %}
+        <ul>{% for b in w.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if data.education %}
+    <div class="section">
+      <h2 class="section-title">Education</h2>
+      {% for e in data.education %}
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">{{ e.school }}</span>
+          <span class="entry-meta">{{ e.start }} — {{ e.end }}</span>
+        </div>
+        <div class="muted">{{ e.degree }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if data.skills %}
+    <div class="section">
+      <h2 class="section-title">Skills</h2>
+      <p>{{ data.skills | map(attribute='name') | join(' · ') }}</p>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
